@@ -1,4 +1,8 @@
-WebCat has a containerized microservices architecture in a Docker environment.
+WebCat has a containerized microservices architecture in a Docker environment, which can be summed up through the following diagram:
+
+![architecture](https://github.com/Samuele95/WebCat/assets/94041647/05a69d1e-47b4-4622-af71-2594fd5a0856)
+
+As stated before, every microservice is defined by a Docker container. Every container is part of a overall network and the microservices communicate through API Rest Endpoints. Let's now delve into the detail of each microservice.
 
 # Web crawling and persistence microservice
 This service is responsible for storing the websites prior to subsequent classification in a relational database. There is a _discovery_ module which is responsible for examining the content of the stored web pages and recursively extrapolating links to other resources, which will be automatically added to the database. The REST interface implements simple CRUD functionality for accessing the DB, as well as an endpoint for activating the web crawling module.
